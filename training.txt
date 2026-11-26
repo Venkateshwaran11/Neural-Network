@@ -1,0 +1,36 @@
+
+python is a programming language
+javascript is used for web development
+angular is a frontend framework
+react is a library for building user interfaces
+node js runs javascript on the server
+express helps build web applications
+mongodb stores documents
+postgresql stores relational data
+a developer writes code
+a developer fixes bugs
+a developer learns new skills
+a computer processes instructions
+a neural network learns from examples
+a machine learning model learns patterns
+the model predicts the next character
+the model receives a sequence of tokens
+tokens are converted into embeddings
+embeddings represent tokens as vectors
+attention helps tokens exchange information
+transformers use self attention
+gpt predicts the next token
+training adjusts the model weights
+loss measures prediction error
+the optimizer updates the model
+python can train neural networks
+pytorch provides tools for deep learning
+a frontend application calls an api
+an api returns data to the frontend
+a backend processes requests
+a database stores application data
+venky is learning artificial intelligence
+venky is building a tiny gpt
+venky wants to become a better developer
+learning requires practice
+practice improves programming skills
