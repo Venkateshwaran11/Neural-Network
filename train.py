@@ -33,10 +33,17 @@ data = torch.tensor(
     dtype = torch.long
 )
 
+# Split data: 90% training, 10% validation
+split_index = int(0.9 * len(data))
 
+train_data = data[:split_index]
+val_data = data[split_index:]
+
+print("Training characters:", len(train_data))
+print("Validation characters:", len(val_data))
 # Training configuration
 batch_size = 8
-sequence_length = 32
+sequence_length = 128
 max_iterations = 5000
 learning_rate = 0.001
 
@@ -51,7 +58,11 @@ optimizer = torch.optim.AdamW(
     model.parameters(),
     lr=learning_rate
 )
-
+# Check training data length
+if len(data) <= sequence_length + 1:
+    raise ValueError(
+        "Training data is too short for the sequence length"
+    )
 # Create a random batch
 def get_batch():
     starts = torch.randint(

@@ -1,36 +1,68 @@
 
-python is a programming language
-javascript is used for web development
-angular is a frontend framework
-react is a library for building user interfaces
-node js runs javascript on the server
-express helps build web applications
-mongodb stores documents
-postgresql stores relational data
-a developer writes code
-a developer fixes bugs
-a developer learns new skills
-a computer processes instructions
-a neural network learns from examples
-a machine learning model learns patterns
-the model predicts the next character
-the model receives a sequence of tokens
-tokens are converted into embeddings
-embeddings represent tokens as vectors
-attention helps tokens exchange information
-transformers use self attention
-gpt predicts the next token
-training adjusts the model weights
-loss measures prediction error
-the optimizer updates the model
-python can train neural networks
-pytorch provides tools for deep learning
-a frontend application calls an api
-an api returns data to the frontend
-a backend processes requests
-a database stores application data
-venky is learning artificial intelligence
-venky is building a tiny gpt
-venky wants to become a better developer
-learning requires practice
-practice improves programming skills
+Angular is a frontend framework developed by Google.
+Angular is used to build web applications.
+Angular applications are organized into components.
+A component represents a part of the user interface.
+An Angular component contains a TypeScript class, an HTML template, and styles.
+The TypeScript class defines the component behavior.
+The HTML template defines what the user sees.
+CSS styles control the appearance of a component.
+
+Angular services contain reusable business logic.
+Services can be shared across multiple components.
+Dependency injection provides required dependencies to classes.
+Angular Router manages navigation between application views.
+Angular Signals provide reactive state management.
+RxJS is a library for reactive programming.
+An Observable represents a stream of asynchronous values.
+HttpClient is used to communicate with backend APIs.
+Reactive Forms provide programmatic control over form inputs.
+ngOnInit is a lifecycle hook that runs after Angular initializes a component.
+
+Question: What is Angular?
+Answer: Angular is a frontend framework developed by Google. It is used to build web applications using components.
+
+Question: What is an Angular component?
+Answer: An Angular component represents a part of the user interface. It contains a TypeScript class, an HTML template, and styles.
+
+Question: What does a component's TypeScript class do?
+Answer: The TypeScript class defines the component's data and behavior.
+
+Question: What is an Angular service?
+Answer: An Angular service contains reusable business logic that can be shared across components.
+
+Question: Why do we use Angular services?
+Answer: Services help separate business logic from UI components and allow logic to be reused.
+
+Question: What is dependency injection?
+Answer: Dependency injection is a design pattern in which a class receives the dependencies it needs instead of creating them itself.
+
+Question: What are Angular Signals?
+Answer: Angular Signals are a reactive state management feature. They track values and notify consumers when those values change.
+
+Question: What is Angular Router?
+Answer: Angular Router manages navigation between different views in an Angular application.
+
+Question: What is RxJS?
+Answer: RxJS is a library for reactive programming using Observables.
+
+Question: What is an Observable?
+Answer: An Observable represents a stream of asynchronous values that can be observed over time.
+
+Question: What is HttpClient?
+Answer: HttpClient is an Angular service used to send HTTP requests to backend APIs.
+
+Question: What are Reactive Forms?
+Answer: Reactive Forms provide programmatic control over form inputs, validation, and form state.
+
+Question: What is ngOnInit?
+Answer: ngOnInit is an Angular lifecycle hook that runs after Angular initializes a component.
+
+Question: Explain the purpose of Angular lifecycle hooks.
+Answer: Lifecycle hooks allow developers to run code at specific stages of a component's lifetime.
+
+Question: How are Angular applications organized?
+Answer: Angular applications are organized into components. Components can use services for reusable logic and the router for navigation.
+
+Question: How does Angular communicate with a backend?
+Answer: Angular applications commonly use HttpClient to send HTTP requests to backend APIs and receive responses.
