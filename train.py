@@ -44,7 +44,7 @@ print("Validation characters:", len(val_data))
 # Training configuration
 batch_size = 8
 sequence_length = 128
-max_iterations = 5000
+max_iterations = 1500
 learning_rate = 0.001
 
 model = VenkyGPT(
@@ -64,28 +64,61 @@ if len(data) <= sequence_length + 1:
         "Training data is too short for the sequence length"
     )
 # Create a random batch
-def get_batch():
+
+def get_batch(split):
+    # Choose training or validation data
+    source = train_data if split == "train" else val_data
+
     starts = torch.randint(
         0,
-        len(data) - sequence_length - 1,
+        len(source) - sequence_length - 1,
         (batch_size,)
     )
 
     inputs = torch.stack([
-        data[start:start + sequence_length]
+        source[start:start + sequence_length]
         for start in starts
     ])
 
     targets = torch.stack([
-        data[start + 1:start + sequence_length + 1]
+        source[start + 1:start + sequence_length + 1]
         for start in starts
     ])
 
     return inputs, targets
 
+
+
+@torch.no_grad()
+def estimate_loss():
+    model.eval()
+
+    results = {}
+
+    for split in ("train", "val"):
+        losses = []
+
+        for _ in range(10):
+            inputs, targets = get_batch(split)
+
+            logits = model(inputs)
+
+            loss = F.cross_entropy(
+                logits.reshape(-1, vocab_size),
+                targets.reshape(-1)
+            )
+
+            losses.append(loss.item())
+
+        results[split] = sum(losses) / len(losses)
+
+    model.train()
+
+    return results
+
 #Training loop
 for iteration in range(max_iterations):
-    inputs, targets = get_batch()
+    inputs, targets = get_batch("train") # val
 
     #predict next character
 
@@ -100,10 +133,13 @@ for iteration in range(max_iterations):
     optimizer.zero_grad()
     loss.backward()
     optimizer.step()
-    if (iteration + 1) % 50 == 0:
+    if (iteration + 1) % 250 == 0:
+        losses = estimate_loss()
+
         print(
             f"Iteration {iteration + 1}, "
-            f"Loss: {loss.item():.4f}"
+            f"Train Loss: {losses['train']:.4f}, "
+            f"Validation Loss: {losses['val']:.4f}"
         )
 
 # Save trained model
